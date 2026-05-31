@@ -168,11 +168,15 @@
           </tr>
           <tr
             v-for="row in byProject"
-            :key="row.project_id ?? '__none__'"
+            :key="(row.project_id ?? '__none__') + ':' + (row.component ?? '')"
             class="border-t border-slate-100 dark:border-slate-700/50"
           >
             <td class="px-5 py-2 font-mono text-xs">
               <span v-if="row.project_id">{{ row.project_id }}</span>
+              <span v-else-if="row.component" class="text-slate-500">
+                <span class="text-slate-900 dark:text-slate-100">{{ row.component }}</span>
+                <span class="italic text-slate-400"> (no project context)</span>
+              </span>
               <span v-else class="italic text-slate-400">(unattributed)</span>
             </td>
             <td class="px-5 py-2 text-right tabular-nums">{{ row.event_count.toLocaleString() }}</td>
