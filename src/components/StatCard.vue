@@ -18,6 +18,8 @@ defineProps({
   label: { type: String, required: true },
   value: { type: [String, Number], default: '' },
   detail: { type: String, default: '' },
-  icon: { type: Object, default: null },
+  // Heroicons compile to functional render components in Vue 3, which Vue
+  // typechecks as Function not Object — accept both so we don't warn.
+  icon: { type: [Object, Function], default: null },
 })
 </script>

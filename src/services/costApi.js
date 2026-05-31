@@ -17,6 +17,15 @@ function authToken() {
 }
 
 async function request(path, { method = 'GET', query = null, signal = null } = {}) {
+  // Block on the shell's plate:auth:token broadcast before sending. main.js
+  // exposes window.__PLATE_AUTH_READY__ which resolves on token arrival /
+  // auth-disabled signal / standalone-dev / 3-second safety timeout. Without
+  // this await every onMounted fetch fires before the token postMessage tick
+  // and 401s on cost-api.
+  if (typeof window !== 'undefined' && window.__PLATE_AUTH_READY__) {
+    try { await window.__PLATE_AUTH_READY__ } catch { /* never rejects */ }
+  }
+
   const url = new URL(`${baseUrl()}${path}`)
   if (query) {
     for (const [k, v] of Object.entries(query)) {
